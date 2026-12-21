@@ -1,6 +1,6 @@
 {% set version = "2.10.0" %}
 {% set sha256 = "396cf6c08f16ecbc0a98b45a3f14469911aa2f6dda9c3b4ca98d010cea017835" %}
-{% set build_num = 0 %}
+{% set build_num = 1 %}
 
 # A strategy for testing the feedstock locally in mamba CI
 {% if os.environ.get("CI", "") == "local" %}
@@ -69,7 +69,7 @@ requirements:
     - xz-static                    # [unix]
     - libssh2-static
     - libarchive-minimal-static
-    - krb5-static                  # [unix]
+    - krb5-static <1.22.5          # [unix]
     - openssl
     - libopenssl-static
     - zstd-static
@@ -77,7 +77,7 @@ requirements:
     - libnghttp2-static            # [unix]
     - lz4-c-static                 # [unix]
     - libiconv                     # [win]
-    - winreg                       # [win]
+    - winreg <15                   # [win]
     - howardhinnant_date           # [osx]
 
 test:
