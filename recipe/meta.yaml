@@ -69,7 +69,7 @@ requirements:
     - xz-static                    # [unix]
     - libssh2-static
     - libarchive-minimal-static
-    - krb5-static                  # [unix]
+    - krb5-static <1.22.5          # 1.22.5 needs keyutils [unix]
     - openssl
     - libopenssl-static
     - zstd-static
