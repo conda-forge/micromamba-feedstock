@@ -13,6 +13,12 @@ if [[ "$target_platform" == "osx-"* ]]; then
   export CFLAGS="${CFLAGS} -framework CoreFoundation -framework CoreServices -framework Security -framework Kerberos"
 fi
 
+if [[ "$target_platform" == "linux-"* ]]; then
+  # krb5-static's libkrb5.a (cc_keyring.o) needs keyutils; link the static
+  # archive explicitly and at the end of the link line so it resolves those symbols.
+  export CMAKE_ARGS="${CMAKE_ARGS} -DCMAKE_CXX_STANDARD_LIBRARIES=-l:libkeyutils.a"
+fi
+
 cmake -S mamba/ \
     -B build/ \
     -G Ninja \
