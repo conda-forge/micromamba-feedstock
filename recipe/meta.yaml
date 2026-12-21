@@ -1,6 +1,6 @@
 {% set version = "2.10.0" %}
 {% set sha256 = "396cf6c08f16ecbc0a98b45a3f14469911aa2f6dda9c3b4ca98d010cea017835" %}
-{% set build_num = 1 %}
+{% set build_num = 2 %}
 
 # A strategy for testing the feedstock locally in mamba CI
 {% if os.environ.get("CI", "") == "local" %}
@@ -42,6 +42,7 @@ build:
     - python                      # [win]
     - libsolv
     - zlib
+    - keyutils                    # [linux]
 
 requirements:
   build:
@@ -69,7 +70,8 @@ requirements:
     - xz-static                    # [unix]
     - libssh2-static
     - libarchive-minimal-static
-    - krb5-static <1.22.5          # [unix]
+    - krb5-static                  # [unix]
+    - keyutils                     # [linux]
     - openssl
     - libopenssl-static
     - zstd-static
@@ -113,6 +115,7 @@ about:
     - CURL_LICENSE.txt
     - C_ARES_LICENSE.txt
     - FMT_LICENSE.txt
+    - KEYUTILS_LICENSE.txt
     - KRB5_LICENSE.txt
     - LIBARCHIVE_LICENSE.txt
     - LIBEV_LICENSE.txt
@@ -127,7 +130,7 @@ about:
     - TL_EXPECTED_LICENSE.txt
     - ZLIB_LICENSE.txt
     - ZSTD_LICENSE.txt
-  license: BSD-3-Clause AND MIT AND OpenSSL
+  license: BSD-3-Clause AND MIT AND OpenSSL AND LGPL-2.1-or-later
   license_family: BSD
   summary: Micromamba is a tiny version of mamba, the fast conda package installer.
   dev_url: https://github.com/mamba-org/mamba
