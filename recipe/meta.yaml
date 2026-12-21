@@ -77,7 +77,7 @@ requirements:
     - libnghttp2-static            # [unix]
     - lz4-c-static                 # [unix]
     - libiconv                     # [win]
-    - winreg                       # [win]
+    - winreg <15                   # [win]
     - howardhinnant_date           # [osx]
 
 test:
